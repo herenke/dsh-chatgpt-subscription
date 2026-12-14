@@ -2,9 +2,23 @@ import { LlmError, requiredImageOffload, offloadedImageText, requestImageHandleT
 
 export const IMAGE_LIMITS = Object.freeze({ maxImageBytes: 8 * 1024 * 1024, maxRequestBytes: 20 * 1024 * 1024, maxImages: 16, maxDimension: 4096 });
 const types = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif']);
+/**
+ * Route-chosen request-image projection for one attachment, in the
+ * `ImageRequestTarget` shape the host attachment service reads: maximum request
+ * dimensions, a hard encoded-byte limit, and the preferred encoded-byte target.
+ * Both byte fields carry the same value, so this route never asks the encoder to
+ * trade resolution for the soft target below the hard limit.
+ * @param ref - durable normalized image reference.
+ * @returns the request-image target for this attachment.
+ */
 export function imageTarget(ref) {
   const scale = Math.min(1, IMAGE_LIMITS.maxDimension / Math.max(ref.width, ref.height));
-  return { width: Math.max(1, Math.floor(ref.width * scale)), height: Math.max(1, Math.floor(ref.height * scale)), maxBytes: IMAGE_LIMITS.maxImageBytes };
+  return {
+    width: Math.max(1, Math.floor(ref.width * scale)),
+    height: Math.max(1, Math.floor(ref.height * scale)),
+    maxImageBytes: IMAGE_LIMITS.maxImageBytes,
+    imageTargetBytes: IMAGE_LIMITS.maxImageBytes,
+  };
 }
 function validateRef(ref) {
   if (!ref || !/^sha256:[a-f0-9]{64}$/.test(ref.attachmentId) || !types.has(ref.mediaType) || ![ref.bytes, ref.width, ref.height].every(n => Number.isSafeInteger(n) && n > 0)) throw new Error('Invalid DSH image attachment reference. Attach the image through DSH.');

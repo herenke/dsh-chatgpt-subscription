@@ -26,7 +26,7 @@ const completion = native => ({type:'response.completed',response:{status:'compl
 const textEvents = text => [{type:'response.output_text.delta',output_index:1,content_index:0,delta:text},{type:'response.output_text.done',output_index:1,content_index:0,text}];
 
 test('image target preserves aspect ratio and caps request dimensions',()=>{
-  assert.deepEqual(imageTarget({...ref,width:8000,height:2000}),{width:4096,height:1024,maxBytes:IMAGE_LIMITS.maxImageBytes});
+  assert.deepEqual(imageTarget({...ref,width:8000,height:2000}),{width:4096,height:1024,maxImageBytes:IMAGE_LIMITS.maxImageBytes,imageTargetBytes:IMAGE_LIMITS.maxImageBytes});
 });
 test('user images retain text-image-text order and never mutate source history',async()=>{
   const options=opts([{role:'user',content:[{type:'text',text:'before'},image,{type:'text',text:'after'}]}]); const original=JSON.stringify(options);

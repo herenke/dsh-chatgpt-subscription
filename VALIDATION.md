@@ -14,7 +14,7 @@ npm audit
 npm pack --dry-run --ignore-scripts
 ```
 
-The latest recorded run on 2026-11-09 used macOS and Node.js 22.23.3: **93 tests passed**, syntax checks and package inventory passed, and the locked development graph reported zero audit vulnerabilities. Audit results are time-dependent and do not cover the host's separately installed dependencies.
+The latest recorded run on 2026-12-14 used macOS and Node.js 22.23.3 against `@deepseek-ai/dsh-llm` `0.3.0-rc.1` with Cordis `4.2.0`: **93 tests passed**, syntax checks and package inventory passed, and the locked development graph reported zero audit vulnerabilities. Audit results are time-dependent and do not cover the host's separately installed dependencies.
 
 ### Coverage
 
@@ -35,13 +35,13 @@ No live OpenAI credentials are needed by the automated suite. Test keys, tokens,
 
 ## Compatibility matrix
 
-The manifest accepts DSH `>=0.2.1-rc.5 <0.3.0-0`. The upper bound excludes 0.3.0 prereleases. Accepted but untested adapter-package versions produce a runtime warning rather than being silently skipped.
+The manifest accepts DSH `>=0.2.3-alpha.1 <0.4.0-0`. The lower bound is the first release that carries the request-image contract this plugin implements: `ImageRequestTarget` with a hard `maxImageBytes` limit and an `imageTargetBytes` preference, which replaced `maxBytes` in 0.2.3-alpha.1. The upper bound excludes 0.4.0 prereleases. Accepted but untested adapter-package versions produce a runtime warning rather than being silently skipped.
 
 | DSH LLM package | Recorded checks |
 | --- | --- |
-| `0.2.1-rc.5` | Locked development dependency; current 93-test suite. Local-directory and tarball installation/activation probes; live LLM runtime integration. |
-| `0.2.2-alpha.3` | Earlier 74-test suite and adapter-contract checks. The complete current suite has not been rerun on this version. |
-| `0.2.2-rc.1` | Earlier 82-test suite with Cordis 4.1.0 in a temporary dependency graph; isolated installation/activation and Desktop conversation use. A Windows 11 run on 2026-11-06 (host DSH 0.2.2-rc.1, Node.js 24.16.0) reported 70 of 74 tests passing, with the same four POSIX-only failures as the 0.2.1-rc.5 baseline on that machine. The full current 93-test suite has not been rerun on this version. |
+| `0.3.0-rc.1` | Locked development dependency (DSH 0.3.0-rc.1, Cordis 4.2.0); current 93-test suite, including the real Cordis activation and LLM runtime integration checks. The manifest gate was evaluated against the installed DSH 0.3.0-rc.1 runtime and the profile bundle is no longer refused. Live-account checks on this release have not been rerun. |
+
+Earlier recorded runs on `0.2.1-rc.5`, `0.2.2-alpha.3`, and `0.2.2-rc.1` predate the `maxImageBytes`/`imageTargetBytes` request-image contract and are outside the accepted range; they are historical evidence for the unchanged adapter, Client, and credential surfaces, not for this release.
 
 The adapter contract and the Client settings integration are separate compatibility surfaces. Client behavior also depends on `settings.models.footer`, `configForms`, and locale services. Windows/Linux permission, browser, and Desktop integration are not verified; Windows ACL enforcement is not implemented.
 

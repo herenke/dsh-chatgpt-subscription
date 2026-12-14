@@ -20,7 +20,7 @@ This is an independent community project, not an official OpenAI or DeepSeek plu
 ## Requirements
 
 - Node.js **22 or later** and an installed DSH CLI.
-- DSH `>=0.2.1-rc.5 <0.3.0-0`. Adapter integration has been tested with `0.2.1-rc.5`, `0.2.2-alpha.3`, and `0.2.2-rc.1`; other accepted versions log an unverified-runtime warning. The Settings card also requires the host's Models settings slot and configuration-form service.
+- DSH `>=0.2.3-alpha.1 <0.4.0-0`. Adapter integration is verified against `0.3.0-rc.1`; other accepted versions log an unverified-runtime warning. The Settings card also requires the host's Models settings slot and configuration-form service.
 - An eligible ChatGPT account and a local browser for authorization.
 - Network access from the **DSH process** to `auth.openai.com` and `api.openai.com`. If a proxy or VPN is necessary in your environment, configure it before signing in or enabling the provider. This plugin does not configure a proxy.
 

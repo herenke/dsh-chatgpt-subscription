@@ -4,10 +4,12 @@ import { fileURLToPath } from 'node:url';
 
 /**
  * Runtime adapter-package versions this plugin has been verified against.
- * The package gate accepts any 0.2.x; a runtime outside this list keeps working
- * when the adapter API resolves, but activation reports it as unverified.
+ * The package gate accepts 0.2.3-alpha.1 through 0.3.x, the releases that carry
+ * the `maxImageBytes`/`imageTargetBytes` request-image contract; a runtime outside
+ * this list keeps working when the adapter API resolves, but activation reports
+ * it as unverified.
  */
-export const TESTED_LLM_VERSIONS = Object.freeze(['0.2.1-rc.5', '0.2.2-alpha.3', '0.2.2-rc.1']);
+export const TESTED_LLM_VERSIONS = Object.freeze(['0.3.0-rc.1']);
 
 /**
  * Describe a runtime outside the verified set, or undefined for a verified one.
